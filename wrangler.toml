@@ -1,0 +1,12 @@
+name = "quizroom"
+main = "src/index.js"
+compatibility_date = "2026-12-25"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "quizroom-db"
+database_id = "c574030a-829b-41de-b283-8866fd859c4c"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
