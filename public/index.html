@@ -22,6 +22,23 @@
 :root[data-theme="dark"] .field input::placeholder{color:#c4c2ce}:root[data-theme="dark"] .field-icon,:root[data-theme="dark"] .password-toggle{color:#d0cfda}
 :root[data-theme="dark"] .or-divider{color:#c1bfcc}:root[data-theme="dark"] .or-divider:before,:root[data-theme="dark"] .or-divider:after{background:rgba(255,255,255,.17)}
 :root[data-theme="dark"] .guest-button,:root[data-theme="dark"] .leaders-strip button{color:#e1dfeb}:root[data-theme="dark"] .footer-item>span{color:#c2b4da}
+/* Light theme: make form controls clearly distinguishable from the glass card */
+:root:not([data-theme="dark"]) .field input,
+:root:not([data-theme="dark"]) .field select{
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(112,105,145,.30);
+  box-shadow:inset 0 1px 3px rgba(67,58,105,.055),0 1px 2px rgba(67,58,105,.035);
+}
+:root:not([data-theme="dark"]) .field input:focus,
+:root:not([data-theme="dark"]) .field select:focus{
+  border-color:rgba(145,105,194,.62);
+  box-shadow:0 0 0 3px rgba(174,139,218,.13),inset 0 1px 3px rgba(67,58,105,.045);
+}
+:root:not([data-theme="dark"]) .guest-button{
+  border-color:rgba(112,105,145,.27);
+  background:rgba(255,255,255,.48);
+}
+
 @media(max-width:1050px){.welcome{padding:18px 32px 24px}.welcome-main{gap:35px;grid-template-columns:minmax(0,1fr) minmax(370px,500px)}.auth-card{padding:28px 30px}.hero-copy h1{font-size:clamp(42px,5vw,60px)}.feature-row{gap:18px}.feature-icon{width:66px;height:66px}}
 @media(max-width:760px){.welcome{padding:14px 18px 22px;overflow:auto}.welcome-header{height:54px}.brand-logo{width:155px}.welcome-nav{display:none}.theme-toggle{width:44px;height:44px}.welcome-main{display:flex;flex-direction:column;gap:26px;min-height:0;margin:30px auto 25px;align-items:stretch}.hero-copy{padding:10px 2px 0}.hero-copy h1{font-size:clamp(39px,10vw,55px);letter-spacing:-1.8px;margin-bottom:16px}.hero-description{font-size:16px}.hero-glow{width:260px;height:260px;right:-35px;top:50%}.feature-row{margin-top:25px;gap:13px}.feature-icon{width:52px;height:52px;border-radius:15px}.feature-icon svg{width:25px}.feature{gap:9px}.feature b{font-size:15px}.feature small{font-size:11px}.feature-divider{height:36px}.auth-card{padding:22px 18px;border-radius:27px}.field input,.field select{height:54px;font-size:15px}.wide{height:56px;font-size:17px}.leaders-strip{height:76px;padding:0 13px;gap:7px;border-radius:23px;margin-top:15px}.leaders-strip b{font-size:12px}.leader-avatar{width:34px;height:34px;font-size:14px}.leaders-strip button{font-size:12px}.crown{font-size:20px}.welcome-footer{display:none}}
 /* Chat interface */
