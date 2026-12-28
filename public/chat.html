@@ -759,7 +759,7 @@ document.head.appendChild(noticeStyle);
     sidebar.classList.remove('open'); closeMemberMenu();
     if(active===kind){hide();return;}
     clearTimeout(timer); active=kind; panel.dataset.kind=kind; panel.hidden=false;
-    header.hidden=kind==='rules'; title.textContent=kind==='about'?'О проекте':'Достижения';
+    header.hidden=false; title.textContent=kind==='rules'?'Правила чата':kind==='about'?'О проекте':'Достижения';
     panel.setAttribute('aria-label',kind==='rules'?'Правила чата':title.textContent);
     syncButtons(); frame.hidden=true;
     status.hidden=false;
@@ -777,7 +777,7 @@ document.head.appendChild(noticeStyle);
       if(loc.pathname.replace(/\.html$/,'')!=='/'+active) return;
       if(!doc||!doc.querySelector('main')){error();return;}
       const style=doc.createElement('style');
-      style.textContent='.site-header,.contents,.page-heading{display:none!important}.shell{max-width:none!important;padding:8px 10px 14px!important}.page{max-width:none!important;margin:0!important}.rules-layout{display:block!important}.backdrop{display:none!important}html,body{background:transparent!important}';
+      style.textContent='.site-header,.contents,.page-heading{display:none!important}.shell{max-width:none!important;padding:8px 18px 18px!important}.page{max-width:none!important;margin:0!important}.rules-card,.about-card{padding:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.rules-layout{display:block!important}.backdrop{display:none!important}html,body{background:transparent!important}';
       doc.head.appendChild(style);
       doc.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide();}});
       clearTimeout(timer); frame.hidden=false; status.hidden=true;

@@ -272,7 +272,41 @@
   .auth-card .guest-note { margin:12px 3px 2px; font-size:13px; }
 }
 
-</style></head><body>
+
+/* Keep the existing navigation accessible on phones. */
+@media (max-width:760px) {
+  .welcome-header {
+    display:grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: 44px auto;
+    height:auto;
+    gap:6px 10px;
+  }
+  .welcome-header .brand-logo { grid-area:1 / 1; justify-self:start; }
+  .welcome-header .theme-toggle { grid-area:1 / 2; justify-self:end; }
+  .welcome-header .welcome-nav {
+    display:flex;
+    grid-area:2 / 1 / 3 / 3;
+    justify-content:center;
+    gap:6px;
+    margin:0;
+  }
+  .welcome-header .nav-link {
+    font-size:13px;
+    padding:10px clamp(10px,4vw,20px);
+    min-height:40px;
+    white-space:nowrap;
+  }
+  .welcome-main { margin-top:12px; }
+}
+
+</style><style>
+@media(max-width:760px) {
+  .welcome-header .welcome-nav { gap:2px; }
+  .welcome-header .nav-link { font-size:clamp(11px,3.15vw,13px); padding:9px clamp(6px,2vw,16px); min-height:40px; }
+}
+</style>
+</head><body>
 <section id="auth" class="welcome">
 <div id="cursorGlow" aria-hidden="true"></div>
   <header class="welcome-header">
@@ -282,6 +316,7 @@
       <button class="nav-link active" type="button">Главная</button>
       <button class="nav-link" type="button" id="navRules">Правила</button>
       <button class="nav-link" type="button" id="navAbout">О проекте</button>
+      <button class="nav-link" type="button" id="navAchievements">Достижения</button>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg>
@@ -380,6 +415,7 @@
   });
   $('navRules')?.addEventListener('click', () => window.location.assign('/rules'));
   $('navAbout')?.addEventListener('click', () => window.location.assign('/about'));
+  $('navAchievements')?.addEventListener('click', () => window.location.assign('/achievements'));
   $('leadersLink')?.addEventListener('click', () => alert('Рейтинг появится после запуска чата.'));
   $('passwordToggle')?.addEventListener('click', () => {
     const field = $('password');
