@@ -112,6 +112,166 @@
 }
 .welcome-header,.welcome-main{position:relative;z-index:1}
 @media(max-width:760px),(hover:none),(pointer:coarse){#cursorGlow{display:none}}
+/* Desktop sizing responds to the available CSS viewport, including laptop
+   display scaling and browser toolbars. Phone layout retains its own rules. */
+@media (min-width:761px) {
+  .welcome {
+    --auth-width:clamp(340px,min(35.42vw,56.67vh),510px);
+    --control-height:clamp(43px,min(3.75vw,6vh),54px);
+    --primary-height:clamp(45px,min(3.89vw,6.22vh),56px);
+    --guest-height:clamp(42px,min(3.47vw,5.56vh),50px);
+    --card-radius:clamp(23px,min(2.08vw,3.33vh),30px);
+    --card-pad-x:clamp(22px,min(2.64vw,4.22vh),38px);
+    --card-pad-y:clamp(18px,min(1.88vw,3vh),27px);
+    --field-space:clamp(7px,min(.76vw,1.22vh),11px);
+    --form-font:clamp(15px,min(1.18vw,1.89vh),17px);
+    --leader-height:clamp(60px,min(5.42vw,8.67vh),78px);
+    --leader-avatar:clamp(31px,min(3.4vw,5.44vh),49px);
+    display:flex; flex-direction:column;
+    min-height:100vh; min-height:100dvh;
+    padding:clamp(11px,2vh,18px) clamp(24px,min(6.5vw,10vh),112px) clamp(12px,2.44vh,22px);
+  }
+  .welcome-header { flex:none; height:clamp(44px,min(4.03vw,6.44vh),58px); }
+  .brand-logo { width:clamp(142px,min(12.85vw,20.56vh),185px); max-height:clamp(34px,4.89vh,44px); }
+  .welcome-nav { gap:clamp(6px,1.05vw,14px); margin-left:clamp(12px,2.8vw,40px); }
+  .nav-link { font-size:clamp(13px,1.67vh,15px); padding:clamp(8px,1.22vh,11px) clamp(14px,2.33vh,21px); }
+  .theme-toggle { height:var(--control-height); width:var(--control-height); flex:none; }
+  .theme-toggle svg { width:clamp(19px,2.56vh,23px); height:clamp(19px,2.56vh,23px); }
+  .welcome-main {
+    width:100%; min-height:0; flex:1 0 auto;
+    margin:0 auto;
+    padding:clamp(12px,2vh,22px) 0;
+    display:grid; grid-template-columns:minmax(0,1fr) var(--auth-width);
+    gap:clamp(26px,min(4.5vw,7vh),68px); align-items:center;
+  }
+  .hero-copy { padding:12px 0 12px 2.5%; }
+  .hero-copy h1 {
+    font-size:clamp(36px,min(5vw,8vh),72px);
+    line-height:1.08; letter-spacing:-.036em;
+    margin:0 0 clamp(16px,3vh,27px);
+  }
+  .hero-description { font-size:clamp(15px,min(1.3vw,2.11vh),19px); line-height:1.55; }
+  .feature-row { flex-wrap:wrap; gap:clamp(12px,min(2.08vw,3.33vh),30px); margin-top:clamp(25px,4.89vh,44px); }
+  .feature { gap:clamp(9px,1.89vh,17px); }
+  .feature-icon { flex:none; width:clamp(48px,min(5.83vw,9.33vh),84px); height:clamp(48px,min(5.83vw,9.33vh),84px); border-radius:clamp(14px,2.44vh,22px); }
+  .feature-icon svg { width:clamp(23px,3.78vh,34px); height:clamp(23px,3.78vh,34px); }
+  .feature b { font-size:clamp(15px,min(1.39vw,2.22vh),20px); }
+  .feature small { font-size:clamp(11px,min(.97vw,1.56vh),14px); }
+  .feature-divider { height:clamp(33px,5.78vh,52px); }
+  .auth-column { min-width:0; }
+  .auth-card { width:100%; max-width:none; padding:var(--card-pad-y) var(--card-pad-x) clamp(14px,2.44vh,22px); border-radius:var(--card-radius); }
+  .switch { margin-bottom:clamp(10px,1.78vh,16px); padding:4px; }
+  .switch button { padding:clamp(9px,1.44vh,13px) 10px; font-size:clamp(14px,1.67vh,15px); }
+  .field { margin:var(--field-space) 0; }
+  .field input,.field select { height:var(--control-height); font-size:var(--form-font); padding-left:clamp(45px,6.22vh,56px); }
+  .field:nth-child(n+1) select,#extra .field input { padding-left:clamp(15px,2.44vh,22px); padding-right:15px; }
+  .field-icon.icon-user,.field-icon.icon-lock { left:clamp(16px,2.33vh,21px); }
+  .field-icon svg { width:clamp(20px,2.78vh,25px); height:clamp(20px,2.78vh,25px); }
+  .password-toggle { right:clamp(14px,2.11vh,19px); }
+  .agree { margin:clamp(8px,1.33vh,12px) 4px; font-size:12px; }
+  .auth-card #submit.primary.wide { height:var(--primary-height); min-height:var(--primary-height); margin-top:clamp(8px,1.44vh,13px); font-size:clamp(15px,2vh,18px); }
+  .auth-card #submit.primary.wide span { font-size:clamp(20px,2.67vh,24px); }
+  .or-divider { margin:clamp(9px,1.56vh,14px) 0 clamp(8px,1.33vh,12px); font-size:13px; }
+  .guest-button { height:var(--guest-height); font-size:var(--form-font); gap:8px; }
+  .guest-icon svg { width:clamp(19px,2.56vh,23px); height:clamp(19px,2.56vh,23px); }
+  .guest-note { margin:6px 4px 0; font-size:clamp(11px,1.33vh,12px); line-height:1.4; }
+  .secret-note { font-size:11px; }
+  .error { min-height:16px; margin-top:clamp(4px,.89vh,8px); }
+  .leaders-strip { width:100%; max-width:none; min-height:var(--leader-height); height:auto; margin-top:clamp(12px,2vh,18px); padding:8px clamp(12px,min(1.74vw,2.78vh),25px); gap:clamp(5px,1.11vh,10px); border-radius:var(--card-radius); }
+  .leaders-strip b { font-size:clamp(12px,min(1.11vw,1.78vh),16px); }
+  .crown { font-size:clamp(19px,2.89vh,26px); flex:none; margin:0; }
+  .leader-avatar { width:var(--leader-avatar); height:var(--leader-avatar); font-size:clamp(13px,2.22vh,20px); flex:none; }
+  .leaders-strip button { padding:3px 0; font-size:clamp(12px,1.67vh,15px); }
+  .leaders-strip button span { font-size:clamp(17px,2.33vh,21px); margin-left:4px; }
+}
+@media (min-width:761px) and (max-width:980px) {
+  .welcome { padding-left:24px; padding-right:24px; }
+  .welcome-main { gap:24px; }
+  .hero-copy { padding-left:0; }
+  .feature-row { align-items:flex-start; gap:12px; }
+  .feature-divider { display:none; }
+  .feature { flex:0 1 auto; }
+}
+@media (min-width:761px) and (max-height:560px) {
+  .welcome-main { padding:12px 0 4px; }
+  .feature-row { margin-top:20px; }
+  .welcome { padding-top:9px; padding-bottom:10px; }
+}
+
+
+/* Compact layout for both wide displays and smaller laptop viewports. */
+@media (min-width:761px) {
+  .welcome {
+    --auth-width:clamp(320px,min(30vw,48vh),430px);
+    --control-height:clamp(41px,min(3.2vw,5.1vh),46px);
+    --primary-height:clamp(43px,min(3.33vw,5.33vh),48px);
+    --guest-height:clamp(40px,min(3vw,4.89vh),44px);
+    --card-radius:clamp(22px,min(1.81vw,2.89vh),26px);
+    --card-pad-x:clamp(18px,min(2.22vw,3.55vh),32px);
+    --card-pad-y:clamp(16px,min(1.53vw,2.44vh),22px);
+    --field-space:clamp(7px,min(.62vw,1vh),9px);
+    --form-font:clamp(14px,min(1.045vw,1.67vh),15px);
+    --leader-height:clamp(54px,min(4.6vw,7.33vh),66px);
+    --leader-avatar:clamp(29px,min(2.7vw,4.33vh),39px);
+  }
+  .welcome-header { width:100%; max-width:1260px; margin:0 auto; height:clamp(42px,5.5vh,50px); }
+  .brand-logo { width:clamp(128px,min(10.8vw,17.5vh),156px); max-height:38px; }
+  .welcome-main { max-width:1260px; gap:clamp(24px,min(3.7vw,6vh),54px); }
+  .hero-copy h1 { font-size:clamp(33px,min(4.15vw,6.7vh),60px); margin-bottom:clamp(14px,2.5vh,23px); }
+  .hero-description { font-size:clamp(14px,min(1.16vw,1.89vh),17px); }
+  .feature-row { margin-top:clamp(20px,3.9vh,35px); gap:clamp(10px,1.8vw,23px); }
+  .feature-icon { height:clamp(44px,min(4.95vw,7.9vh),71px); width:clamp(44px,min(4.95vw,7.9vh),71px); border-radius:clamp(13px,2.1vh,19px); }
+  .feature b { font-size:clamp(14px,1.9vh,17px); }
+  .feature small { font-size:clamp(11px,1.44vh,13px); }
+  .feature-icon svg { width:clamp(21px,3.22vh,29px); height:clamp(21px,3.22vh,29px); }
+  .switch button { padding:clamp(8px,1.22vh,11px) 9px; font-size:14px; }
+  .field input,.field select { padding-left:clamp(40px,5.3vh,48px); }
+  .field-icon.icon-user,.field-icon.icon-lock { left:clamp(14px,2vh,18px); }
+  .field-icon svg { width:clamp(18px,2.4vh,22px); height:clamp(18px,2.4vh,22px); }
+  .auth-card #submit.primary.wide { font-size:clamp(14px,1.78vh,16px); }
+  .leaders-strip { padding:7px clamp(10px,2.1vh,19px); gap:clamp(4px,.9vh,8px); }
+  .leaders-strip b { font-size:clamp(12px,1.55vh,14px); }
+  .leaders-strip button { font-size:12px; white-space:nowrap; }
+  .crown { font-size:clamp(17px,2.4vh,22px); }
+}
+@media (max-width:760px) {
+  .welcome { padding:12px 15px 20px; }
+  .welcome-header { height:48px; }
+  .brand-logo { width:136px; }
+  .theme-toggle { width:40px; height:40px; }
+  .welcome-main { max-width:430px; margin:20px auto 16px; gap:20px; }
+  .hero-copy h1 { font-size:clamp(32px,8.5vw,43px); margin-bottom:13px; letter-spacing:-.035em; }
+  .hero-description { font-size:15px; }
+  .feature-row { margin-top:18px; gap:10px; }
+  .feature-icon { width:44px; height:44px; border-radius:13px; }
+  .feature-icon svg { width:22px; height:22px; }
+  .feature { gap:7px; }
+  .feature b { font-size:14px; }
+  .feature small { font-size:11px; }
+  .auth-card { padding:18px 15px; border-radius:24px; }
+  .field { margin:9px 0; }
+  .field input,.field select { height:46px; font-size:16px; }
+  .switch { margin-bottom:12px; }
+  .switch button { padding:11px 9px; font-size:14px; }
+  .auth-card #submit.primary.wide { min-height:48px; height:48px; font-size:16px; }
+  .guest-button { height:45px; font-size:15px; }
+  .leaders-strip { height:64px; margin-top:12px; padding:0 10px; gap:5px; }
+  .leader-avatar { width:30px; height:30px; font-size:13px; flex:none; }
+  .leaders-strip b,.leaders-strip button { font-size:11px; }
+  .leaders-strip button span { font-size:17px; margin-left:3px; }
+}
+
+
+/* Readable guest-mode note, with clear separation from the button. */
+.auth-card .guest-note {
+  margin:12px 4px 2px;
+  font-size:13px;
+  line-height:1.5;
+}
+@media(max-width:760px) {
+  .auth-card .guest-note { margin:12px 3px 2px; font-size:13px; }
+}
+
 </style></head><body>
 <section id="auth" class="welcome">
 <div id="cursorGlow" aria-hidden="true"></div>
